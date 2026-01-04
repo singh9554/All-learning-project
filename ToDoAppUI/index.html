@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Material Icons -->
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+  <div class="app-wrapper">
+    <div class="app-card">
+      <header class="app-header">
+        <div class="title-block">
+          <span class="logo-dot"></span>
+          <h1>My Tasks</h1>
+        </div>
+
+        <div class="header-actions">
+          <button id="refresh-btn" class="icon-btn" title="Refresh tasks">
+            <span class="material-symbols-rounded">refresh</span>
+          </button>
+
+          <!-- Theme toggle button -->
+          <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+            <span id="theme-icon" class="material-symbols-rounded">
+              dark_mode
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <p class="subtitle">A simple, clean todo manager powered by your API.</p>
+
+      <form id="task-form" class="task-form">
+        <div class="input-wrapper">
+          <span class="material-symbols-rounded input-icon">add_task</span>
+          <input
+            id="task-input"
+            type="text"
+            placeholder="What do you want to get done today?"
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="primary-btn">
+          <span class="material-symbols-rounded">send</span>
+          <span>Add Task</span>
+        </button>
+      </form>
+
+      <div class="status-row">
+        <span id="task-count" class="status-text">Loading tasks…</span>
+        <div class="status-indicator" id="status-indicator">
+          <span class="dot"></span>
+          <span class="label">Syncing</span>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state hidden">
+        <span class="material-symbols-rounded empty-icon">check_circle</span>
+        <h2>All clear!</h2>
+        <p>Add a task to get started.</p>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <span>Todo App • Localhost API</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
